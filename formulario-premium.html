@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formulario de Conocimiento — Rey de las Dominadas Premium</title>
+<title>Formulario de Conocimiento · Rey de las Dominadas Premium</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -126,10 +126,27 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">6.</span>Vídeos de tu primera serie al fallo</label>
+          <label class="field-label"><span class="num">6.</span>¿Qué métodos has usado hasta ahora para mejorar tus dominadas?</label>
+          <div class="field-hint">Programas, apps, rutinas de YouTube, entrenador, por tu cuenta... Cuéntame qué hacías y durante cuánto tiempo.</div>
+          <textarea name="metodos_usados" placeholder="ej. Rutina de YouTube 3 días por semana durante 4 meses, luego por mi cuenta con negativas"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">7.</span>¿Cuánto tiempo llevas en el mismo número de dominadas?</label>
+          <div class="field-hint">Desde cuándo no consigues subir ni una repetición más.</div>
+          <input type="text" name="tiempo_estancado" placeholder="ej. 6 meses estancado en 8 dominadas">
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">8.</span>Vídeos de tu primera serie al fallo</label>
           <div class="video-note">
             <div class="video-note-t">Cómo enviar los vídeos</div>
             <div class="video-note-d">Grábate esa primera serie al fallo desde dos ángulos y mándamelos directamente por WhatsApp a Lluís. Son la pieza clave para analizar tu técnica.<br><br><strong>Vídeo 1 · Desde atrás:</strong> coloca el móvil justo detrás de ti, a la altura de la barra. Sirve para ver cómo trabajan tus escápulas y tu espalda, y si hay diferencia entre un brazo y el otro.<br><br><strong>Vídeo 2 · A 45 grados y más horizontal:</strong> coloca el móvil a un lado, más bajo y en diagonal, casi a la altura de tu cuerpo. Sirve para ver el rango completo, la barbilla por encima de la barra, la línea del cuerpo y cómo se mueven los codos.</div>
+          </div>
+          <div class="field-hint" style="margin-top:1rem;font-style:normal;color:var(--text2)">¿Ya le has enviado los vídeos a Lluís? Él los analizará y te dirá qué ajustar en tu técnica.</div>
+          <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="videos_enviados" value="Sí, ya se los he enviado" id="ve1"><label for="ve1">Sí, ya se los he enviado</label></div>
+            <div class="radio-item"><input type="radio" name="videos_enviados" value="Todavía no, se los envío ahora" id="ve2"><label for="ve2">Todavía no, se los envío ahora</label></div>
           </div>
         </div>
 
@@ -144,18 +161,18 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         <div class="sec-desc">A dónde quieres llegar y cuándo.</div>
 
         <div class="field">
-          <label class="field-label"><span class="num">7.</span>¿A cuántas dominadas quieres llegar?</label>
+          <label class="field-label"><span class="num">9.</span>¿A cuántas dominadas quieres llegar?</label>
           <input type="text" name="objetivo_dominadas" placeholder="ej. 20 dominadas estrictas">
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">8.</span>¿Hay fecha límite?</label>
+          <label class="field-label"><span class="num">10.</span>¿Hay fecha límite?</label>
           <div class="field-hint">¿Cuál y por qué: oposición, examen, evento?</div>
           <input type="text" name="fecha_limite" placeholder="ej. Oposición bombero en octubre 2026">
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">9.</span>Si es oposición o examen, cuéntame los detalles</label>
+          <label class="field-label"><span class="num">11.</span>Si es oposición o examen, cuéntame los detalles</label>
           <div class="field-hint">¿Cuántas piden, cómo se puntúan, hay mínimo para aprobar y máximo para nota, y qué otras pruebas físicas incluye?</div>
           <textarea name="detalles_oposicion" placeholder="Cuéntame todo lo que sepas de la convocatoria. Si no es oposición, escribe 'No aplica'."></textarea>
         </div>
@@ -171,13 +188,13 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         <div class="sec-desc">Para entrenar seguro y sin parones.</div>
 
         <div class="field">
-          <label class="field-label"><span class="num">10.</span>¿Tienes alguna molestia o lesión activa ahora mismo?</label>
+          <label class="field-label"><span class="num">12.</span>¿Tienes alguna molestia o lesión activa ahora mismo?</label>
           <div class="field-hint">En hombro, codo, muñeca o espalda.</div>
           <textarea name="lesion_activa" placeholder="Descríbela, o escribe 'Ninguna'"></textarea>
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">11.</span>¿Y lesiones o cirugías pasadas relevantes?</label>
+          <label class="field-label"><span class="num">13.</span>¿Y lesiones o cirugías pasadas relevantes?</label>
           <div class="field-hint">¿Algún movimiento que ya sabes que te molesta?</div>
           <textarea name="lesion_pasada" placeholder="Cuéntame, o escribe 'Ninguna'"></textarea>
         </div>
@@ -193,19 +210,19 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         <div class="sec-desc">Con qué cuentas y cuánto puedes entrenar.</div>
 
         <div class="field">
-          <label class="field-label"><span class="num">12.</span>¿Dónde entrenas?</label>
+          <label class="field-label"><span class="num">14.</span>¿Dónde entrenas?</label>
           <div class="field-hint">¿Tu barra permite colgarte con los brazos totalmente estirados sin tocar el suelo?</div>
           <textarea name="lugar_entreno" placeholder="ej. Parque de calistenia. Sí, puedo colgarme con brazos estirados sin tocar el suelo."></textarea>
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">13.</span>¿Qué bandas elásticas tienes y qué lastre?</label>
+          <label class="field-label"><span class="num">15.</span>¿Qué bandas elásticas tienes y qué lastre?</label>
           <div class="field-hint">Cinturón, chaleco, discos, mancuernas... y cuánto peso.</div>
           <textarea name="material_lastre" placeholder="ej. Banda media, cinturón de lastre con discos hasta 25kg"></textarea>
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">14.</span>¿Cuántos días reales a la semana puedes entrenar?</label>
+          <label class="field-label"><span class="num">16.</span>¿Cuántos días reales a la semana puedes entrenar?</label>
           <div class="radio-group">
             <div class="radio-item"><input type="radio" name="dias_semana" value="2" id="ds2"><label for="ds2">2 días</label></div>
             <div class="radio-item"><input type="radio" name="dias_semana" value="3" id="ds3"><label for="ds3">3 días</label></div>
@@ -216,7 +233,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">15.</span>¿Haces otra actividad física?</label>
+          <label class="field-label"><span class="num">17.</span>¿Haces otra actividad física?</label>
           <div class="field-hint">Si corres, dime si son rodajes suaves, series o tempo. Apunta también deportes, gimnasio o trabajo físico.</div>
           <textarea name="otra_actividad" placeholder="ej. Corro 3 días (rodajes suaves) + trabajo físico de pie"></textarea>
         </div>
@@ -232,7 +249,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         <div class="sec-desc">Opcional, pero ayuda a afinar. Rellena lo que puedas.</div>
 
         <div class="field">
-          <label class="field-label"><span class="num">16.</span>Edad, peso y altura</label>
+          <label class="field-label"><span class="num">18.</span>Edad, peso y altura</label>
           <div class="field-grid">
             <input type="number" name="edad" placeholder="Edad">
             <input type="number" name="peso_kg" placeholder="Peso kg" step="0.1">
@@ -241,18 +258,18 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">17.</span>Horas de sueño y si descansas bien</label>
+          <label class="field-label"><span class="num">19.</span>Horas de sueño y si descansas bien</label>
           <input type="text" name="sueno" placeholder="ej. 7h, descanso bien">
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">18.</span>Alimentación</label>
+          <label class="field-label"><span class="num">20.</span>Alimentación</label>
           <div class="field-hint">Déficit, mantenimiento o superávit, y si comes con orden o hay caos.</div>
           <input type="text" name="alimentacion" placeholder="ej. Mantenimiento, como con bastante orden">
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">19.</span>Nivel de estrés general</label>
+          <label class="field-label"><span class="num">21.</span>Nivel de estrés general</label>
           <div class="radio-group" style="grid-template-columns:repeat(4,1fr)">
             <div class="radio-item"><input type="radio" name="estres" value="Bajo" id="es1"><label for="es1">Bajo</label></div>
             <div class="radio-item"><input type="radio" name="estres" value="Medio" id="es2"><label for="es2">Medio</label></div>
@@ -262,7 +279,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
         </div>
 
         <div class="field">
-          <label class="field-label"><span class="num">20.</span>¿Algo más que deba saber para ayudarte mejor?</label>
+          <label class="field-label"><span class="num">22.</span>¿Algo más que deba saber para ayudarte mejor?</label>
           <textarea name="informacion_extra" placeholder="Lo que creas importante"></textarea>
         </div>
 
@@ -295,7 +312,7 @@ textarea{resize:vertical;min-height:70px;line-height:1.6}
   <div class="success" id="successMsg">
     <div class="success-title">¡VAMOS<br><span>A POR ELLO!</span></div>
     <p class="success-text" style="margin-top:1rem">He recibido tu formulario. Esta es tu foto inicial. Ahora arranca lo bueno: Lluís se pondrá en contacto contigo para empezar a trabajar y resolveremos todo sobre la marcha con tu feedback diario.</p>
-    <p style="font-size:12px;color:var(--text3);margin-top:2rem">— Rey de las Dominadas Premium</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:2rem">Rey de las Dominadas Premium</p>
   </div>
 </div>
 
