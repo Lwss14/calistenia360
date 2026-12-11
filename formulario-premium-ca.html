@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulari de Coneixement · Rey de las Dominadas Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070707;--bg2:#0f0f0f;--bg3:#161616;--bg4:#1e1e1e;--text:#f0ede8;--text2:#888;--text3:#444;--gold:#c9a84c;--gold2:rgba(201,168,76,0.12);--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--r:10px;--r2:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .6s ease forwards;opacity:0}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}
+.wrap{max-width:640px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+.header{text-align:center;margin-bottom:2.5rem}
+.brand{font-size:10px;letter-spacing:.2em;color:var(--text3);text-transform:uppercase;margin-bottom:1.25rem}
+.title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,8vw,60px);letter-spacing:.03em;line-height:.95;margin-bottom:1rem}
+.title span{color:var(--gold)}
+.subtitle{font-size:14px;color:var(--text2);line-height:1.7;max-width:480px;margin:0 auto}
+.intro-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:1.5rem;margin-bottom:2.5rem;position:relative;overflow:hidden}
+.intro-box::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:var(--gold)}
+.intro-title{font-size:11px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin-bottom:.6rem}
+.intro-text{font-size:13px;color:var(--text2);line-height:1.8}
+.intro-text strong{color:var(--text)}
+.progress-wrap{margin-bottom:2.5rem}
+.progress-bar{height:2px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-bottom:.5rem}
+.progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease;width:0%}
+.progress-label{font-size:11px;color:var(--text3);text-align:right;font-family:'DM Mono',monospace}
+.section{margin-bottom:2.5rem;display:none}
+.section.active{display:block}
+.sec-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:.75rem}
+.sec-tag.obli{background:var(--gold2);color:var(--gold);border:1px solid rgba(201,168,76,0.3)}
+.sec-tag.opci{background:var(--bg3);color:var(--text3);border:1px solid var(--border2)}
+.sec-num{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--gold);opacity:.15;line-height:1;margin-bottom:.15rem}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;margin-bottom:.4rem}
+.sec-desc{font-size:13px;color:var(--text2);margin-bottom:1.5rem;line-height:1.6}
+.field{margin-bottom:1.3rem}
+.field-label{font-size:13px;font-weight:500;color:var(--text);margin-bottom:.5rem;display:block;line-height:1.5}
+.field-label .num{color:var(--gold);font-family:'DM Mono',monospace;font-size:12px;margin-right:4px}
+.field-label .req{color:var(--gold)}
+.field-hint{font-size:12px;color:var(--text3);margin-bottom:.6rem;line-height:1.5;font-style:italic}
+input[type=text],input[type=number],input[type=email],select,textarea{width:100%;padding:11px 13px;font-size:13px;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg2);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select option{background:var(--bg2)}
+textarea{resize:vertical;min-height:70px;line-height:1.6}
+.field-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.field-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radio-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.radio-item{position:relative}
+.radio-item input{position:absolute;opacity:0;width:0;height:0}
+.radio-item label{display:flex;align-items:center;justify-content:center;padding:9px 8px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);cursor:pointer;transition:all .15s;font-size:12px;color:var(--text2);text-align:center;min-height:42px}
+.radio-item input:checked+label{background:var(--gold2);border-color:var(--gold);color:var(--text)}
+.video-note{background:var(--bg3);border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.9rem 1rem;margin-top:.4rem}
+.video-note-t{font-size:12px;color:var(--gold);font-weight:500;margin-bottom:3px}
+.video-note-d{font-size:12px;color:var(--text2);line-height:1.6}
+.btn-row{display:flex;gap:10px;margin-top:2rem}
+.btn{flex:1;padding:12px;font-size:13px;font-weight:500;border:none;border-radius:var(--r);cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s}
+.btn-back{background:var(--bg3);color:var(--text2);border:1px solid var(--border2)}
+.btn-next{background:var(--gold);color:#000}
+.btn:hover{opacity:.85}
+.btn-submit{width:100%;padding:14px;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.08em;background:var(--gold);color:#000;border:none;border-radius:var(--r2);cursor:pointer;margin-top:2rem;transition:opacity .15s}
+.btn-submit:hover{opacity:.85}
+.success{display:none;text-align:center;padding:4rem 1rem}
+.success-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,8vw,60px);letter-spacing:.04em;line-height:1;margin-bottom:1rem}
+.success-title span{color:var(--gold)}
+.success-text{font-size:14px;color:var(--text2);line-height:1.8;max-width:420px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="formWrap">
+    <div class="header fu d1">
+      <div class="brand">Rey de las Dominadas · Premium</div>
+      <div class="title">FORMULARI DE<br><span>CONEIXEMENT</span></div>
+      <p class="subtitle">Aquesta és la foto inicial d'on partim. Com més concret siguis, millor arrencarem.</p>
+    </div>
+
+    <div class="progress-wrap fu d2">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">Secció 1 de 6</div>
+    </div>
+
+    <form id="mainForm">
+
+      <!-- SECCIÓN 1: PUNTO DE PARTIDA -->
+      <div class="section active" id="sec1">
+        <span class="sec-tag obli">Obligatori</span>
+        <div class="sec-num">01</div>
+        <div class="sec-title">El teu punt de partida</div>
+        <div class="sec-desc">El més important de tot. Sigues honest amb els teus números.</div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">1.</span>Quantes dominades estrictes amb agafada prona fas en una sola sèrie fins a la fallada?</label>
+          <div class="field-hint">Palmells cap enfora, braços estirats a baix, barbeta per sobre de la barra a dalt i sense impuls.</div>
+          <input type="text" name="dominadas_serie1" placeholder="ej. 12">
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">2.</span>Descansa 2 minuts i fes una segona sèrie fins a la fallada. Descansa 2 minuts més i fes-ne una tercera.</label>
+          <div class="field-hint">Apunta-les totes dues: segona sèrie i tercera sèrie.</div>
+          <div class="field-grid-2">
+            <input type="text" name="dominadas_serie2" placeholder="2a sèrie: ex. 8">
+            <input type="text" name="dominadas_serie3" placeholder="3a sèrie: ex. 6">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">3.</span>En quin punt et costa més?</label>
+          <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="punto_dificil" value="Despegar desde abajo" id="pd1"><label for="pd1">Arrencar des de baix</label></div>
+            <div class="radio-item"><input type="radio" name="punto_dificil" value="La mitad del recorrido" id="pd2"><label for="pd2">La meitat</label></div>
+            <div class="radio-item"><input type="radio" name="punto_dificil" value="El tramo final, barbilla por encima" id="pd3"><label for="pd3">El tram final</label></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">4.</span>Notes diferència entre un braç i l'altre, o que un s'obre més en agafar-te?</label>
+          <textarea name="asimetria_brazos" placeholder="Descriu-ho, o escriu 'No noto diferència'"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">5.</span>Quins mètodes has fet servir fins ara per millorar les teves dominades?</label>
+          <div class="field-hint">Programes, apps, rutines de YouTube, entrenador, pel teu compte... Explica'm què feies i durant quant de temps. Si entrenes amb llast, digues-me quant pes fas servir i per a quantes repeticions.</div>
+          <textarea name="metodos_usados" placeholder="ex. Rutina de YouTube 3 dies per setmana durant 4 mesos, després pel meu compte amb negatives i llast de +10 kg per a 5 reps"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">6.</span>Quant de temps fa que estàs en el mateix nombre de dominades?</label>
+          <div class="field-hint">Des de quan no aconsegueixes pujar ni una repetició més.</div>
+          <input type="text" name="tiempo_estancado" placeholder="ex. 6 mesos encallat a 8 dominades">
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">7.</span>Vídeos de la teva primera sèrie fins a la fallada</label>
+          <div class="video-note">
+            <div class="video-note-t">Com enviar els vídeos</div>
+            <div class="video-note-d">Grava't aquesta primera sèrie fins a la fallada des de dos angles i envia-los directament per WhatsApp al Lluís. Són la peça clau per analitzar la teva tècnica.<br><br><strong>Vídeo 1 · Des de darrere:</strong> posa el mòbil just darrere teu, a l'alçada de la barra. Serveix per veure com treballen les teves escàpules i l'esquena, i si hi ha diferència entre un braç i l'altre.<br><br><strong>Vídeo 2 · A 45 graus i més horitzontal:</strong> posa el mòbil a un costat, més baix i en diagonal, gairebé a l'alçada del teu cos. Serveix per veure el recorregut complet, la barbeta per sobre de la barra, la línia del cos i com es mouen els colzes.</div>
+          </div>
+          <div class="field-hint" style="margin-top:1rem;font-style:normal;color:var(--text2)">Ja li has enviat els vídeos al Lluís? Ell els analitzarà i et dirà què has d'ajustar de la teva tècnica.</div>
+          <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="videos_enviados" value="Sí, ya se los he enviado" id="ve1"><label for="ve1">Sí, ja els hi he enviat</label></div>
+            <div class="radio-item"><input type="radio" name="videos_enviados" value="Todavía no, se los envío ahora" id="ve2"><label for="ve2">Encara no, els hi envio ara</label></div>
+          </div>
+        </div>
+
+        <div class="btn-row"><button type="button" class="btn btn-next" onclick="nextSection(1)">Següent →</button></div>
+      </div>
+
+      <!-- SECCIÓN 2: OBJETIVO -->
+      <div class="section" id="sec2">
+        <span class="sec-tag obli">Obligatori</span>
+        <div class="sec-num">02</div>
+        <div class="sec-title">El teu objectiu</div>
+        <div class="sec-desc">On vols arribar i quan.</div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">8.</span>A quantes dominades vols arribar?</label>
+          <input type="text" name="objetivo_dominadas" placeholder="ex. 20 dominades estrictes">
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">9.</span>Hi ha data límit?</label>
+          <div class="field-hint">Quina i per què: oposició, examen, esdeveniment?</div>
+          <input type="text" name="fecha_limite" placeholder="ex. Oposició de policia a l'octubre de 2027">
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">10.</span>Si és una oposició o un examen, explica'm els detalls</label>
+          <div class="field-hint">Quantes en demanen, com es puntuen, si hi ha un mínim per aprovar i un màxim per a nota, i quines altres proves físiques inclou.</div>
+          <textarea name="detalles_oposicion" placeholder="Explica'm tot el que sàpigues de la convocatòria. Si no és una oposició, escriu 'No s'aplica'."></textarea>
+        </div>
+
+        <div class="btn-row"><button type="button" class="btn btn-back" onclick="prevSection(2)">← Enrere</button><button type="button" class="btn btn-next" onclick="nextSection(2)">Següent →</button></div>
+      </div>
+
+      <!-- SECCIÓN 3: LESIONES -->
+      <div class="section" id="sec3">
+        <span class="sec-tag obli">Obligatori</span>
+        <div class="sec-num">03</div>
+        <div class="sec-title">Les teves lesions</div>
+        <div class="sec-desc">Per entrenar segur i sense aturades.</div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">11.</span>Tens alguna molèstia o lesió activa ara mateix?</label>
+          <div class="field-hint">A l'espatlla, el colze, el canell o l'esquena.</div>
+          <textarea name="lesion_activa" placeholder="Descriu-la, o escriu 'Cap'"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">12.</span>I lesions o operacions passades rellevants?</label>
+          <div class="field-hint">Algun moviment que ja saps que et molesta?</div>
+          <textarea name="lesion_pasada" placeholder="Explica-m'ho, o escriu 'Cap'"></textarea>
+        </div>
+
+        <div class="btn-row"><button type="button" class="btn btn-back" onclick="prevSection(3)">← Enrere</button><button type="button" class="btn btn-next" onclick="nextSection(3)">Següent →</button></div>
+      </div>
+
+      <!-- SECCIÓN 4: MATERIAL Y DISPONIBILIDAD -->
+      <div class="section" id="sec4">
+        <span class="sec-tag obli">Obligatori</span>
+        <div class="sec-num">04</div>
+        <div class="sec-title">Material i disponibilitat</div>
+        <div class="sec-desc">Amb què comptes i quant pots entrenar.</div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">13.</span>On entrenes?</label>
+          <div class="field-hint">La teva barra et permet penjar-te amb els braços totalment estirats sense tocar a terra?</div>
+          <textarea name="lugar_entreno" placeholder="ex. Parc de cal·listènia. Sí, puc penjar-me amb els braços estirats sense tocar a terra."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">14.</span>Quines bandes elàstiques tens i quin llast?</label>
+          <div class="field-hint">Cinturó, armilla, discos, manuelles... i quant pes.</div>
+          <textarea name="material_lastre" placeholder="ex. Banda mitjana, cinturó de llast amb discos fins a 25 kg"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">15.</span>Quants dies reals a la setmana pots entrenar?</label>
+          <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="dias_semana" value="2" id="ds2"><label for="ds2">2 dies</label></div>
+            <div class="radio-item"><input type="radio" name="dias_semana" value="3" id="ds3"><label for="ds3">3 dies</label></div>
+            <div class="radio-item"><input type="radio" name="dias_semana" value="4" id="ds4"><label for="ds4">4 dies</label></div>
+            <div class="radio-item"><input type="radio" name="dias_semana" value="5" id="ds5"><label for="ds5">5 dies</label></div>
+            <div class="radio-item"><input type="radio" name="dias_semana" value="6+" id="ds6"><label for="ds6">6+ dies</label></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">16.</span>Fas alguna altra activitat física?</label>
+          <div class="field-hint">Si corres, digues-me si són rodatges suaus, sèries o tempo. Apunta també esports, gimnàs o feina física.</div>
+          <textarea name="otra_actividad" placeholder="ex. Corro 3 dies (rodatges suaus) i feina física de peu"></textarea>
+        </div>
+
+        <div class="btn-row"><button type="button" class="btn btn-back" onclick="prevSection(4)">← Enrere</button><button type="button" class="btn btn-next" onclick="nextSection(4)">Següent →</button></div>
+      </div>
+
+      <!-- SECCIÓN 5: OPCIONAL -->
+      <div class="section" id="sec5">
+        <span class="sec-tag opci">Opcional · ràpid d'omplir</span>
+        <div class="sec-num">05</div>
+        <div class="sec-title">Una mica més sobre tu</div>
+        <div class="sec-desc">Opcional, però ajuda a afinar. Omple el que puguis.</div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">17.</span>Edat, pes i alçada</label>
+          <div class="field-grid">
+            <input type="number" name="edad" placeholder="Edat">
+            <input type="number" name="peso_kg" placeholder="Pes kg" step="0.1">
+            <input type="number" name="altura_cm" placeholder="Alçada cm">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">18.</span>Hores de son i si descanses bé</label>
+          <input type="text" name="sueno" placeholder="ex. 7 h, descanso bé">
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">19.</span>Alimentació</label>
+          <div class="field-hint">Dèficit, manteniment o superàvit, i si menges amb ordre o hi ha caos.</div>
+          <input type="text" name="alimentacion" placeholder="ex. Manteniment, menjo amb força ordre">
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">20.</span>Nivell d'estrès general</label>
+          <div class="radio-group" style="grid-template-columns:repeat(4,1fr)">
+            <div class="radio-item"><input type="radio" name="estres" value="Bajo" id="es1"><label for="es1">Baix</label></div>
+            <div class="radio-item"><input type="radio" name="estres" value="Medio" id="es2"><label for="es2">Mitjà</label></div>
+            <div class="radio-item"><input type="radio" name="estres" value="Alto" id="es3"><label for="es3">Alt</label></div>
+            <div class="radio-item"><input type="radio" name="estres" value="Muy alto" id="es4"><label for="es4">Molt alt</label></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label"><span class="num">21.</span>Alguna cosa més que hagi de saber per ajudar-te millor?</label>
+          <textarea name="informacion_extra" placeholder="El que creguis important"></textarea>
+        </div>
+
+        <div class="btn-row"><button type="button" class="btn btn-back" onclick="prevSection(5)">← Enrere</button><button type="button" class="btn btn-next" onclick="nextSection(5)">Següent →</button></div>
+      </div>
+
+      <!-- SECCIÓN 6: DATOS DE CONTACTO + ENVÍO -->
+      <div class="section" id="sec6">
+        <span class="sec-tag obli">Gairebé a punt</span>
+        <div class="sec-num">06</div>
+        <div class="sec-title">Abans de començar</div>
+        <div class="sec-desc">No t'agobiïs si hi ha preguntes que no saps respondre amb exactitud. Posa el que puguis i continua. El que de veritat afina el pla arriba després: amb el teu feedback diari després de cada entrenament aniré detectant els teus punts febles i qualsevol problema que aparegui, i els resoldrem sobre la marxa. El formulari em dona la foto inicial; el dia a dia em dona la pel·lícula.</div>
+
+        <div class="field">
+          <label class="field-label">El teu nom <span class="req">*</span></label>
+          <input type="text" name="nombre" placeholder="El teu nom complet">
+        </div>
+        <div class="field">
+          <label class="field-label">El teu email <span class="req">*</span></label>
+          <input type="email" name="email" placeholder="el.teu@email.com">
+        </div>
+
+        <div class="btn-row"><button type="button" class="btn btn-back" onclick="prevSection(6)">← Enrere</button></div>
+        <button type="submit" class="btn-submit">ENDAVANT →</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="success" id="successMsg">
+    <div class="success-title">SOM-HI<br><span>A PER TOTES!</span></div>
+    <p class="success-text" style="margin-top:1rem">He rebut el teu formulari. Aquesta és la teva foto inicial. Ara comença el bo: el Lluís es posarà en contacte amb tu per començar a treballar i ho resoldrem tot sobre la marxa amb el teu feedback diari.</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:2rem">Rey de las Dominadas Premium</p>
+  </div>
+</div>
+
+<script>
+let currentSection=1;const totalSections=6;
+function showSection(n){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('sec'+n).classList.add('active');currentSection=n;const pct=((n-1)/totalSections)*100;document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressLabel').textContent='Secció '+n+' de '+totalSections;window.scrollTo({top:0,behavior:'smooth'});}
+function nextSection(n){showSection(n+1);}
+function prevSection(n){showSection(n-1);}
+document.getElementById('mainForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const fd=new FormData(this);
+  const nombre=(fd.get('nombre')||'').trim();
+  const email=(fd.get('email')||'').trim();
+  if(!nombre||!email){alert('Si us plau, omple el teu nom i email a l'última secció.');showSection(6);return;}
+  const data={};
+  for(let [k,v] of fd.entries()){if(!k.startsWith('_'))data[k]=v;}
+  ['edad','peso_kg','altura_cm'].forEach(f=>{if(data[f]===''||data[f]===undefined)data[f]=null;else data[f]=Number(data[f]);});
+  try{
+    const r=await fetch('https://xiflekecgnzklicszwmv.supabase.co/rest/v1/formularios_premium',{
+      method:'POST',
+      headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpZmxla2VjZ256a2xpY3N6d212Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNDYwODQsImV4cCI6MjA4OTkyMjA4NH0.qyWonslWP1YfvgxgisfNM2VjQsKR_xSE0npZyfXrGHI','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhpZmxla2VjZ256a2xpY3N6d212Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNDYwODQsImV4cCI6MjA4OTkyMjA4NH0.qyWonslWP1YfvgxgisfNM2VjQsKR_xSE0npZyfXrGHI','Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify(data)
+    });
+    if(r.ok){document.getElementById('formWrap').style.display='none';document.getElementById('successMsg').style.display='block';window.scrollTo(0,0);}
+    else{const err=await r.text();console.error(err);alert('Error en enviar. Torna-ho a provar.');}
+  }catch(err){console.error(err);alert('Error de connexió. Torna-ho a provar.');}
+});
+</script>
+</body>
+</html>
