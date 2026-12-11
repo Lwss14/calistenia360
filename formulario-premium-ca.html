@@ -320,7 +320,7 @@ document.getElementById('mainForm').addEventListener('submit',async function(e){
   const fd=new FormData(this);
   const nombre=(fd.get('nombre')||'').trim();
   const email=(fd.get('email')||'').trim();
-  if(!nombre||!email){alert('Si us plau, omple el teu nom i email a l'última secció.');showSection(6);return;}
+  if(!nombre||!email){alert('Si us plau, omple el teu nom i email a l’última secció.');showSection(6);return;}
   const data={};
   for(let [k,v] of fd.entries()){if(!k.startsWith('_'))data[k]=v;}
   ['edad','peso_kg','altura_cm'].forEach(f=>{if(data[f]===''||data[f]===undefined)data[f]=null;else data[f]=Number(data[f]);});
